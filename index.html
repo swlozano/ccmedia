@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ConCienciaMedia – Re imaginando la Fe</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Mono:wght@300;400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.47.0/tabler-icons.min.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#0e0c09;
+  --surface:#161410;
+  --surface2:#1f1c17;
+  --gold:#c8a96e;
+  --gold2:#e8c98a;
+  --cream:#f0ead8;
+  --muted:#7a7060;
+  --accent:#8b2e2e;
+  --border:rgba(200,169,110,0.15);
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--cream);font-family:'DM Sans',sans-serif;font-weight:300;line-height:1.6;overflow-x:hidden}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1.25rem 3rem;display:flex;align-items:center;justify-content:space-between;border-bottom:0.5px solid var(--border);background:rgba(14,12,9,0.85);backdrop-filter:blur(12px)}
+.nav-logo{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--gold);letter-spacing:0.02em}
+.nav-links{display:flex;gap:2rem}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:0.8rem;letter-spacing:0.12em;text-transform:uppercase;transition:color 0.3s}
+.nav-links a:hover{color:var(--gold)}
+.nav-cta{background:transparent;border:0.5px solid var(--gold);color:var(--gold);padding:0.5rem 1.25rem;font-size:0.75rem;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;text-decoration:none;transition:all 0.3s;font-family:'DM Sans',sans-serif}
+.nav-cta:hover{background:var(--gold);color:var(--bg)}
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 3rem 5rem;position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse at 70% 30%, rgba(139,46,46,0.12) 0%, transparent 60%),radial-gradient(ellipse at 20% 80%, rgba(200,169,110,0.06) 0%, transparent 50%);pointer-events:none}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(200,169,110,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(200,169,110,0.04) 1px,transparent 1px);background-size:60px 60px;pointer-events:none}
+.hero-badge{display:inline-block;border:0.5px solid var(--border);color:var(--muted);font-size:0.7rem;letter-spacing:0.2em;text-transform:uppercase;padding:0.4rem 1rem;margin-bottom:2rem;font-family:'DM Mono',monospace}
+.hero-title{font-family:'Playfair Display',serif;font-size:clamp(3.5rem,8vw,7rem);font-weight:900;line-height:0.92;color:var(--cream);margin-bottom:1.5rem;max-width:14ch}
+.hero-title em{color:var(--gold);font-style:italic}
+.hero-subtitle{font-size:1rem;color:var(--muted);max-width:42ch;margin-bottom:3rem;line-height:1.8;font-weight:300}
+.hero-actions{display:flex;gap:1.5rem;align-items:center;flex-wrap:wrap}
+.btn-primary{background:var(--gold);color:var(--bg);padding:0.9rem 2.5rem;font-size:0.8rem;letter-spacing:0.12em;text-transform:uppercase;text-decoration:none;font-family:'DM Sans',sans-serif;font-weight:500;transition:all 0.3s;border:none;cursor:pointer}
+.btn-primary:hover{background:var(--gold2)}
+.btn-ghost{color:var(--muted);font-size:0.8rem;letter-spacing:0.1em;text-transform:uppercase;text-decoration:none;display:flex;align-items:center;gap:0.5rem;transition:color 0.3s}
+.btn-ghost:hover{color:var(--cream)}
+.hero-scroll{position:absolute;right:3rem;bottom:4rem;writing-mode:vertical-rl;font-size:0.7rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:1rem;font-family:'DM Mono',monospace}
+.hero-scroll::after{content:'';display:block;width:0.5px;height:4rem;background:var(--gold);opacity:0.4}
+.hero-year{position:absolute;left:3rem;bottom:4rem;font-family:'DM Mono',monospace;font-size:0.7rem;color:var(--muted);letter-spacing:0.15em}
+.divider{border:none;border-top:0.5px solid var(--border);margin:0}
+.shows{padding:6rem 3rem}
+.section-label{font-family:'DM Mono',monospace;font-size:0.65rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--gold);margin-bottom:3rem;display:flex;align-items:center;gap:1rem}
+.section-label::after{content:'';flex:1;height:0.5px;background:var(--border)}
+.shows-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:0}
+.show-card{border:0.5px solid var(--border);padding:2.5rem 2rem;position:relative;cursor:pointer;transition:background 0.3s;text-decoration:none;display:block;color:inherit}
+.show-card:hover{background:var(--surface2)}
+.show-card:hover .show-arrow{transform:translateX(6px)}
+.show-num{font-family:'DM Mono',monospace;font-size:0.65rem;color:var(--muted);letter-spacing:0.15em;margin-bottom:1.5rem;display:block}
+.show-icon{width:3rem;height:3rem;border:0.5px solid var(--border);display:flex;align-items:center;justify-content:center;margin-bottom:1.5rem;color:var(--gold)}
+.show-icon i{font-size:1.3rem}
+.show-name{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;margin-bottom:0.75rem;color:var(--cream);line-height:1.2}
+.show-desc{font-size:0.82rem;color:var(--muted);line-height:1.7;margin-bottom:2rem}
+.show-arrow{color:var(--gold);font-size:0.75rem;letter-spacing:0.12em;text-transform:uppercase;display:flex;align-items:center;gap:0.5rem;transition:transform 0.3s;font-family:'DM Sans',sans-serif}
+.show-tag{position:absolute;top:1.5rem;right:1.5rem;font-size:0.6rem;letter-spacing:0.15em;text-transform:uppercase;border:0.5px solid var(--border);padding:0.25rem 0.6rem;color:var(--muted);font-family:'DM Mono',monospace}
+.show-tag.since{color:var(--gold);border-color:rgba(200,169,110,0.3)}
+.feature{padding:6rem 3rem;display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:center;border-top:0.5px solid var(--border)}
+.feature-visual{position:relative}
+.book-cover{background:var(--surface2);border:0.5px solid var(--border);aspect-ratio:2/3;max-width:280px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2rem;text-align:center;position:relative;overflow:hidden}
+.book-cover::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%, rgba(139,46,46,0.3) 0%, transparent 60%)}
+.book-cover-title{font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:900;color:var(--cream);line-height:1;z-index:1;position:relative}
+.book-cover-sub{font-family:'DM Mono',monospace;font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-top:1rem;z-index:1;position:relative}
+.book-cover-author{font-family:'DM Sans',sans-serif;font-size:0.75rem;color:var(--muted);margin-top:0.5rem;z-index:1;position:relative}
+.book-spine{position:absolute;left:-0.75rem;top:0.5rem;bottom:0.5rem;width:0.75rem;background:var(--accent);opacity:0.7}
+.feature-badge{font-family:'DM Mono',monospace;font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--accent);margin-bottom:1.5rem;display:flex;align-items:center;gap:0.75rem}
+.feature-badge::before{content:'';display:inline-block;width:2rem;height:0.5px;background:var(--accent)}
+.feature-title{font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,3rem);font-weight:900;line-height:1.05;margin-bottom:1.5rem;color:var(--cream)}
+.feature-title em{color:var(--gold);font-style:italic}
+.feature-quote{border-left:2px solid var(--accent);padding-left:1.5rem;margin:2rem 0;font-size:0.9rem;color:var(--muted);line-height:1.8;font-style:italic}
+.feature-cta{display:inline-flex;align-items:center;gap:0.75rem;color:var(--gold);font-size:0.8rem;letter-spacing:0.12em;text-transform:uppercase;text-decoration:none;margin-top:1rem;transition:gap 0.3s}
+.feature-cta:hover{gap:1.25rem}
+.music{padding:6rem 3rem;border-top:0.5px solid var(--border);background:var(--surface)}
+.music-inner{display:flex;align-items:center;justify-content:space-between;gap:3rem;flex-wrap:wrap}
+.music-left{max-width:36ch}
+.music-label{font-family:'DM Mono',monospace;font-size:0.65rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--gold);margin-bottom:1.5rem;display:flex;align-items:center;gap:1rem}
+.music-label::before{content:'';width:2rem;height:0.5px;background:var(--gold)}
+.music-title{font-family:'Playfair Display',serif;font-size:2.5rem;font-weight:900;margin-bottom:1rem;color:var(--cream);line-height:1.1}
+.music-desc{font-size:0.85rem;color:var(--muted);line-height:1.8}
+.music-visual{display:flex;gap:0.25rem;align-items:flex-end;height:5rem}
+.bar{width:0.4rem;background:var(--gold);opacity:0.5;border-radius:2px 2px 0 0;animation:wave 1.8s ease-in-out infinite}
+.bar:nth-child(1){height:40%;animation-delay:0s}
+.bar:nth-child(2){height:70%;animation-delay:0.15s}
+.bar:nth-child(3){height:55%;animation-delay:0.3s}
+.bar:nth-child(4){height:90%;animation-delay:0.1s}
+.bar:nth-child(5){height:65%;animation-delay:0.4s}
+.bar:nth-child(6){height:45%;animation-delay:0.25s}
+.bar:nth-child(7){height:80%;animation-delay:0.05s}
+.bar:nth-child(8){height:60%;animation-delay:0.35s}
+.bar:nth-child(9){height:75%;animation-delay:0.2s}
+.bar:nth-child(10){height:50%;animation-delay:0.45s}
+@keyframes wave{0%,100%{transform:scaleY(1)}50%{transform:scaleY(0.4)}}
+.stats{padding:4rem 3rem;border-top:0.5px solid var(--border);display:flex;justify-content:space-around;flex-wrap:wrap;gap:2rem}
+.stat{text-align:center}
+.stat-num{font-family:'Playfair Display',serif;font-size:3rem;font-weight:900;color:var(--gold);line-height:1}
+.stat-label{font-size:0.75rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);margin-top:0.5rem;font-family:'DM Mono',monospace}
+.subscribe{padding:8rem 3rem;text-align:center;border-top:0.5px solid var(--border);position:relative;overflow:hidden}
+.subscribe::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 100%, rgba(200,169,110,0.06) 0%, transparent 60%);pointer-events:none}
+.subscribe-label{font-family:'DM Mono',monospace;font-size:0.65rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--muted);margin-bottom:2rem}
+.subscribe-title{font-family:'Playfair Display',serif;font-size:clamp(2rem,5vw,3.5rem);font-weight:900;color:var(--cream);margin-bottom:1.5rem;line-height:1.05}
+.subscribe-title em{color:var(--gold);font-style:italic}
+.subscribe-sub{font-size:0.9rem;color:var(--muted);max-width:40ch;margin:0 auto 3rem;line-height:1.8}
+.email-form{display:flex;max-width:460px;margin:0 auto;gap:0}
+.email-form input{flex:1;background:var(--surface2);border:0.5px solid var(--border);color:var(--cream);padding:0.9rem 1.5rem;font-family:'DM Sans',sans-serif;font-size:0.85rem;outline:none;transition:border-color 0.3s}
+.email-form input::placeholder{color:var(--muted)}
+.email-form input:focus{border-color:var(--gold)}
+.email-form button{background:var(--gold);color:var(--bg);border:none;padding:0.9rem 1.75rem;font-family:'DM Sans',sans-serif;font-size:0.75rem;letter-spacing:0.12em;text-transform:uppercase;cursor:pointer;transition:background 0.3s;font-weight:500}
+.email-form button:hover{background:var(--gold2)}
+.social-links{display:flex;justify-content:center;gap:2rem;margin-top:3rem;flex-wrap:wrap}
+.social-links a{color:var(--muted);font-size:0.75rem;letter-spacing:0.12em;text-transform:uppercase;text-decoration:none;display:flex;align-items:center;gap:0.5rem;transition:color 0.3s;font-family:'DM Mono',monospace}
+.social-links a:hover{color:var(--gold)}
+.social-links a i{font-size:1rem}
+footer{padding:2rem 3rem;border-top:0.5px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+.footer-brand{font-family:'Playfair Display',serif;font-size:0.9rem;color:var(--gold)}
+.footer-copy{font-family:'DM Mono',monospace;font-size:0.65rem;color:var(--muted);letter-spacing:0.1em}
+.footer-links{display:flex;gap:2rem}
+.footer-links a{color:var(--muted);text-decoration:none;font-size:0.7rem;letter-spacing:0.12em;text-transform:uppercase;transition:color 0.3s;font-family:'DM Mono',monospace}
+.footer-links a:hover{color:var(--gold)}
+.fade-in{opacity:0;transform:translateY(30px);transition:opacity 0.7s ease,transform 0.7s ease}
+.fade-in.visible{opacity:1;transform:none}
+@media(max-width:768px){
+  nav{padding:1rem 1.5rem}
+  .nav-links{display:none}
+  .hero{padding:0 1.5rem 4rem}
+  .hero-scroll,.hero-year{display:none}
+  .shows{padding:4rem 1.5rem}
+  .shows-grid{grid-template-columns:1fr}
+  .feature{padding:4rem 1.5rem;grid-template-columns:1fr;gap:3rem}
+  .music{padding:4rem 1.5rem}
+  .stats{padding:3rem 1.5rem}
+  .subscribe{padding:5rem 1.5rem}
+  .email-form{flex-direction:column}
+  footer{padding:1.5rem;flex-direction:column;text-align:center}
+  .footer-links{flex-wrap:wrap;justify-content:center}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">ConCienciaMedia</div>
+  <div class="nav-links">
+    <a href="#shows">Podcasts</a>
+    <a href="#book">Publicaciones</a>
+    <a href="#music">Música</a>
+    <a href="#subscribe">Comunidad</a>
+  </div>
+  <a href="https://concienciamedia.com" class="nav-cta" target="_blank">Visitar sitio</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <span class="hero-year">EST. 2015</span>
+  <div class="fade-in">
+    <div class="hero-badge">Re imaginando la fe</div>
+    <h1 class="hero-title">La oveja <em>negra</em> tiene micrófono.</h1>
+    <p class="hero-subtitle">Podcasts, música y literatura que cuestionan la institución cristiana con humor, irreverencia y mucha honestidad.</p>
+    <div class="hero-actions">
+      <a href="#shows" class="btn-primary">Explorar podcasts</a>
+      <a href="https://concienciamedia.com" class="btn-ghost" target="_blank">Conocer más &#8594;</a>
+    </div>
+  </div>
+  <div class="hero-scroll">Scroll</div>
+</section>
+
+<hr class="divider">
+
+<div class="stats fade-in">
+  <div class="stat"><div class="stat-num">6+</div><div class="stat-label">Podcasts activos</div></div>
+  <div class="stat"><div class="stat-num">10</div><div class="stat-label">Años en el aire</div></div>
+  <div class="stat"><div class="stat-num">∞</div><div class="stat-label">Preguntas sin dogma</div></div>
+  <div class="stat"><div class="stat-num">1</div><div class="stat-label">Novela publicada</div></div>
+</div>
+
+<section class="shows" id="shows">
+  <div class="section-label">Nuestros podcasts</div>
+  <div class="shows-grid fade-in">
+    <a href="https://concienciamedia.com/category/Conciencia-podcast/" target="_blank" class="show-card">
+      <span class="show-tag since">Desde 2015</span>
+      <span class="show-num">01</span>
+      <div class="show-icon"><i class="ti ti-microphone-2"></i></div>
+      <div class="show-name">ConCiencia Podcast</div>
+      <p class="show-desc">El podcast conversacional que reta, comenta y critica a la institución cristiana y su relación con la sociedad. Con mucho humor e irreverencia.</p>
+      <div class="show-arrow">Escuchar &#8594;</div>
+    </a>
+    <a href="https://concienciamedia.com/category/podcast/todo-es-gris-podcast/" target="_blank" class="show-card">
+      <span class="show-tag">Episodios</span>
+      <span class="show-num">02</span>
+      <div class="show-icon"><i class="ti ti-circle-half-vertical"></i></div>
+      <div class="show-name">Todo Es Gris</div>
+      <p class="show-desc">Exploración de temas que la iglesia predica como blanco o negro. Aquí te recordamos que la realidad, como siempre, es mucho más gris.</p>
+      <div class="show-arrow">Escuchar &#8594;</div>
+    </a>
+    <a href="https://linktr.ee/diceasipodcast" target="_blank" class="show-card">
+      <span class="show-tag">Biblia</span>
+      <span class="show-num">03</span>
+      <div class="show-icon"><i class="ti ti-book-2"></i></div>
+      <div class="show-name">Dice Así? Podcast</div>
+      <p class="show-desc">Un estudio bíblico que no es como el de tu tía cristiana. Seis amigos de distintas posiciones teológicas despedazan cada versículo con ciencia, historia y humor.</p>
+      <div class="show-arrow">Escuchar &#8594;</div>
+    </a>
+    <a href="https://linktr.ee/7moArtePodcast" target="_blank" class="show-card">
+      <span class="show-tag">Cine</span>
+      <span class="show-num">04</span>
+      <div class="show-icon"><i class="ti ti-movie"></i></div>
+      <div class="show-name">7mo Arte</div>
+      <p class="show-desc">Dos amantes del cine hablan de películas populares y las conectan con obras menos conocidas. ¿Qué pensaría Jesús de las películas de hoy?</p>
+      <div class="show-arrow">Escuchar &#8594;</div>
+    </a>
+    <a href="https://linktr.ee/SinnergiaRandomPod" target="_blank" class="show-card">
+      <span class="show-tag">Mesa redonda</span>
+      <span class="show-num">05</span>
+      <div class="show-icon"><i class="ti ti-messages"></i></div>
+      <div class="show-name">Sinnergia Random</div>
+      <p class="show-desc">Mesa redonda donde sus hosts hablan de manera random sobre la iglesia y su función en la sociedad actual. Sin guión, sin filtro.</p>
+      <div class="show-arrow">Escuchar &#8594;</div>
+    </a>
+    <a href="https://tr.ee/YQXj8X7QOe" target="_blank" class="show-card">
+      <span class="show-tag">Literatura</span>
+      <span class="show-num">06</span>
+      <div class="show-icon"><i class="ti ti-feather"></i></div>
+      <div class="show-name">JuanUno1 Podcast</div>
+      <p class="show-desc">Una colaboración con JuanUno1 Publishing House. Conversaciones con autores y traductores sobre el corazón de cada obra del catálogo.</p>
+      <div class="show-arrow">Escuchar &#8594;</div>
+    </a>
+  </div>
+</section>
+
+<section class="feature" id="book">
+  <div class="feature-visual fade-in">
+    <div class="book-cover" style="margin:0 auto">
+      <div class="book-spine"></div>
+      <div class="book-cover-title">OBLIVIO</div>
+      <div class="book-cover-sub">Una novela</div>
+      <div class="book-cover-author">Andrés Marín Solís</div>
+    </div>
+  </div>
+  <div class="fade-in">
+    <div class="feature-badge">Nueva publicación</div>
+    <h2 class="feature-title">La teología del<br><em>tormento eterno</em><br>puesta en jaque.</h2>
+    <blockquote class="feature-quote">¿Imagina que descubres que tus padres perfectos tienen un infierno oculto en el sótano? ¿Cambiaría la estima que les tienes?</blockquote>
+    <p style="font-size:0.85rem;color:var(--muted);line-height:1.8;max-width:42ch">OBLIVIO critica de forma alegórica una de las teologías más problemáticas de nuestro tiempo: la creencia en el castigo eterno por un pecado finito.</p>
+    <a href="https://concienciamedia.com/oblivio-por-andres-marin-solis/" target="_blank" class="feature-cta">Conseguir el libro &#8594;</a>
+  </div>
+</section>
+
+<section class="music" id="music">
+  <div class="music-inner">
+    <div class="music-left fade-in">
+      <div class="music-label">Proyecto musical</div>
+      <h2 class="music-title">Despertares</h2>
+      <p class="music-desc">Alternativo-Rock independiente de Andrés Marín Solís. Graba, mezcla, produce e interpreta toda su música bajo sello propio ConCiencia Records.</p>
+      <a href="https://concienciamedia.com/despertares/" target="_blank" class="feature-cta" style="margin-top:1.5rem;display:inline-flex">Escuchar ahora &#8594;</a>
+    </div>
+    <div class="music-visual">
+      <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+      <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+      <div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div>
+    </div>
+  </div>
+</section>
+
+<section class="subscribe" id="subscribe">
+  <div class="subscribe-label">Únete a la comunidad</div>
+  <h2 class="subscribe-title">Preguntas que<br><em>valen la pena</em> hacer.</h2>
+  <p class="subscribe-sub">Suscríbete para recibir nuevos episodios, publicaciones y contenido exclusivo directo a tu bandeja de entrada.</p>
+  <div class="email-form">
+    <input type="email" placeholder="tu@email.com">
+    <button type="button" onclick="
+      var inp=this.parentNode.querySelector('input');
+      if(inp.value&&inp.value.includes('@')){inp.value='';inp.placeholder='¡Gracias! Pronto tendrás noticias.';this.textContent='Listo';this.style.background='#4a7a3a';}
+      else{inp.style.borderColor='#8b2e2e';setTimeout(function(){inp.style.borderColor=''},1500);}
+    ">Suscribirse</button>
+  </div>
+  <div class="social-links">
+    <a href="https://www.facebook.com/ConCienciaMedia/" target="_blank"><i class="ti ti-brand-facebook"></i> Facebook</a>
+    <a href="https://www.instagram.com/concienciamedia/" target="_blank"><i class="ti ti-brand-instagram"></i> Instagram</a>
+    <a href="https://www.youtube.com/c/ConCienciaMedia" target="_blank"><i class="ti ti-brand-youtube"></i> YouTube</a>
+    <a href="https://twitter.com/concienciamedia" target="_blank"><i class="ti ti-brand-x"></i> Twitter</a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-brand">ConCienciaMedia.com</div>
+  <div class="footer-links">
+    <a href="https://concienciamedia.com/quienes-somos-2/" target="_blank">Quiénes somos</a>
+    <a href="https://concienciamedia.com/publicaciones-conciencia/" target="_blank">Publicaciones</a>
+    <a href="https://concienciamedia.com/category/blog/" target="_blank">Blog</a>
+  </div>
+  <div class="footer-copy">© 2025 Andrés Marín Solís — Todos los derechos reservados</div>
+</footer>
+
+<script>
+var obs=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting)e.target.classList.add('visible')});},{threshold:0.15});
+document.querySelectorAll('.fade-in').forEach(function(el){obs.observe(el)});
+</script>
+</body>
+</html>
